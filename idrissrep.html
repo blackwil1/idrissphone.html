@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم مكونات الهاتف الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .component-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+        }
+        
+        .component-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .component-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to right, #3498db, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .component-content {
+            padding: 1.5rem;
+        }
+        
+        .component-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+        }
+        
+        .component-content p {
+            color: #555;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .read-more i {
+            margin-left: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            animation: modalFade 0.4s;
+        }
+        
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            font-size: 1.8rem;
+            color: #777;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: var(--accent-color);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            padding: 0 2rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        
+        .modal-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            background: linear-gradient(45deg, #ecf0f1, #dfe6e9);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .modal-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .modal-text ul {
+            padding: 0 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .modal-text li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .share-section {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .share-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        .share-btn i {
+            margin-left: 8px;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>اكتشف مكونات هاتفك الذكي</h1>
+            <p>تعرف على العناصر الإلكترونية التي تجعل هاتفك يعمل</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>كيف يعمل هاتفك الذكي؟</h2>
+            <p>الهواتف الذكية هي أجهزة معقدة تحتوي على عشرات المكونات الإلكترونية المتطورة. في هذا التطبيق، سنستكشف معاً أهم هذه المكونات ووظائفها.</p>
+        </div>
+        
+        <div class="components-grid">
+            <!-- المعالج -->
+            <div class="component-card" data-component="processor">
+                <div class="component-image">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div class="component-content">
+                    <h3>المعالج (CPU)</h3>
+                    <p>عقل الهاتف المسؤول عن معالجة البيانات وتنفيذ الأوامر والتطبيقات.</p>
+                    <span class="read-more">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+            
+            <!-- الذاكرة العشوائية -->
+            <div class="component-card" data-component="ram">
+                <div class="component-image">
+                    <i class="fas fa-memory"></i>
+                </div>
+                <div class="component-content">
+                    <h3>الذاكرة العشوائية (RAM)</h3>
+                    <p>تخزن البيانات المؤقتة التي يحتاجها الهاتف لتشغيل التطبيقات بسرعة.</p>
+                    <span class="read-more">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+            
+            <!-- وحدة التخزين -->
+            <div class="component-card" data-component="storage">
+                <div class="component-image">
+                    <i class="fas fa-hdd"></i>
+                </div>
+                <div class="component-content">
+                    <h3>وحدة التخزين الداخلية</h3>
+                    <p>تخزن جميع بياناتك وتطبيقاتك وصورك بشكل دائم حتى عند إيقاف التشغيل.</p>
+                    <span class="read-more">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+            
+            <!-- البطارية -->
+            <div class="component-card" data-component="battery">
+                <div class="component-image">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <div class="component-content">
+                    <h3>البطارية</h3>
+                    <p>توفر الطاقة الكهربائية اللازمة لتشغيل جميع مكونات الهاتف.</p>
+                    <span class="read-more">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+            
+            <!-- الشاشة -->
+            <div class="component-card" data-component="display">
+                <div class="component-image">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="component-content">
+                    <h3>الشاشة</h3>
+                    <p>عرض المعلومات والصور والفيديوهات باستخدام تقنيات متطورة مثل LCD أو OLED.</p>
+                    <span class="read-more">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+            
+            <!-- الكاميرا -->
+            <div class="component-card" data-component="camera">
+                <div class="component-image">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div class="component-content">
+                    <h3>الكاميرا</h3>
+                    <p>تحول الضوء إلى إشارات رقمية لالتقاط الصور ومقاطع الفيديو بدقة عالية.</p>
+                    <span class="read-more">اعرف أكثر <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="share-section">
+            <h2>شارك التطبيق مع أصدقائك</h2>
+            <p>ساعد الآخرين على فهم مكونات هواتفهم الذكية</p>
+            <div class="share-buttons">
+                <a href="#" class="share-btn" id="share-email"><i class="fas fa-envelope"></i> مشاركة عبر البريد</a>
+                <a href="#" class="share-btn" id="share-whatsapp"><i class="fab fa-whatsapp"></i> مشاركة على واتساب</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- النوافذ المنبثقة (Modals) -->
+    <div class="modal" id="processor-modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2>المعالج (CPU)</h2>
+                <p>عقل الهاتف الذكي ومركز عملياته</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <div class="modal-text">
+                    <p>المعالج هو عقل الهاتف الذكي ومركز عملياته. يعمل على:</p>
+                    <ul>
+                        <li>معالجة البيانات وتنفيذ الأوامر</li>
+                        <li>إدارة تشغيل التطبيقات والبرامج</li>
+                        <li>التنسيق بين جميع مكونات الهاتف</li>
+                        <li>معالجة الرسومات والألعاب</li>
+                    </ul>
+                    <p>تقاس سرعة المعالج بالجيجاهيرتز (GHz)، وكلما زادت عدد الأنوية (Cores) تحسنت كفاءة وأداء الهاتف.</p>
+                    <p>أصبحت المعالجات الحديثة متطورة جدًا وتدعم الذكاء الاصطناعي وتعلم الآلة لتحسين تجربة المستخدم.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="ram-modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <div class="modal-header">
+                <h2>الذاكرة العشوائية (RAM)</h2>
+                <p>ذاكرة الوصول العشوائي للتخزين المؤقت</p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <i class="fas fa-memory"></i>
+                </div>
+                <div class="modal-text">
+                    <p>الذاكرة العشوائية (RAM) هي ذاكرة مؤقتة سريعة تخزن البيانات التي يحتاجها الهاتف لتشغيل التطبيقات بسلاسة. مميزاتها:</p>
+                    <ul>
+                        <li>تخزين مؤقت للبيانات قيد الاستخدام</li>
+                        <li>تسريع multitasking بين التطبيقات</li>
+                        <li>تحسين أداء الألعاب والتطبيقات الثقيلة</li>
+                        <li>مسح محتوياتها تلقائياً عند إغلاق التطبيقات أو إعادة التشغيل</li>
+                    </ul>
+                    <p>كلما زادت سعة الذاكرة العشوائية، استطاع الهاتف تشغيل تطبيقات أكثر في نفس الوقت.</p>
+                    <p>الهواتف الحديثة تحتوي عادة على 6-12 جيجابايت من الذاكرة العشوائية، بينما تحتوي الأجهزة المتطورة على 16 جيجابايت أو أكثر.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- باقي النوافذ المنبثقة للمكونات الأخرى -->
+    
+    <footer>
+        <div class="footer-content">
+            <p>تطبيق تعليمي لشرح مكونات الهاتف الذكي | 2023</p>
+            <p>صمم خصيصاً لمساعدتك على فهم technology الهاتف الذي تستخدمه يومياً</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript للتحكم في النوافذ المنبثقة
+        document.addEventListener('DOMContentLoaded', function() {
+            const componentCards = document.querySelectorAll('.component-card');
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.close-btn');
+            
+            // فتح النافذة المنبثقة عند النقر على بطاقة المكون
+            componentCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const componentType = this.getAttribute('data-component');
+                    const modal = document.getElementById(`${componentType}-modal`);
+                    if (modal) {
+                        modal.style.display = 'block';
+                        document.body.style.overflow = 'hidden'; // منع التمرير عند فتح النافذة
+                    }
+                });
+            });
+            
+            // إغلاق النافذة المنبثقة
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // إعادة التمرير
+                });
+            });
+            
+            // إغلاق النافذة عند النقر خارج المحتوى
+            window.addEventListener('click', function(event) {
+                modals.forEach(modal => {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto'; // إعادة التمرير
+                    }
+                });
+            });
+            
+            // إضافة وظائف المشاركة
+            document.getElementById('share-email').addEventListener('click', function(e) {
+                e.preventDefault();
+                const subject = 'تطبيق رائع لتعلم مكونات الهاتف الذكي';
+                const body = 'اكتشف هذا التطبيق الرائع الذي يشرح مكونات الهاتف الذكي بشكل تفاعلي وباللغة العربية: ' + window.location.href;
+                window.open('mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+            });
+            
+            document.getElementById('share-whatsapp').addEventListener('click', function(e) {
+                e.preventDefault();
+                const text = 'اكتشف هذا التطبيق الرائع الذي يشرح مكونات الهاتف الذكي: ' + window.location.href;
+                window.open('https://wa.me/?text=' + encodeURIComponent(text));
+            });
+        });
+    </script>
+</body>
+</html>
